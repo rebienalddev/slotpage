@@ -1,0 +1,10 @@
+{
+  "name": "slotpage",
+  "private": true,
+  "type": "module",
+  "description": "Simple booking and inquiry page builder for local businesses",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "start": "python3 -m http.server 4173"
+  }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SlotPage is a simple booking and inquiry page builder for local businesses. Set up a shareable booking page in 60 seconds.">
+  <meta name="theme-color" content="#1c1917">
+  <title>SlotPage — Booking pages for local businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c1917'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-family='Arial' font-weight='700' fill='%23f4efe8'%3ES%3C/text%3E%3C/svg%3E">
+</head>
+<body class="builder-edit">
+  <div id="builder-app">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-mark">S</span>
+        <span>
+          <strong>SlotPage</strong>
+          <span>Booking pages for local businesses</span>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="btn-copy-link">Copy Shareable Link</button>
+        <button type="button" class="btn" id="btn-open-live">Open Live Preview</button>
+        <button type="button" class="btn btn-primary" id="btn-pro">Unlock Pro</button>
+      </div>
+    </header>
+
+    <div class="mobile-tabs">
+      <button type="button" class="btn btn-primary" id="tab-edit">Edit</button>
+      <button type="button" class="btn" id="tab-preview">Preview</button>
+    </div>
+
+    <div class="builder-layout">
+      <aside class="editor">
+        <section class="section">
+          <h2>Start from a niche</h2>
+          <p class="lead">Load a ready-made page, then edit the details. No signup required.</p>
+          <div class="preset-grid" id="preset-grid"></div>
+        </section>
+
+        <section class="section">
+          <h2>Business</h2>
+          <label class="field"><span>Business name</span><input id="field-name" maxlength="80"></label>
+          <label class="field"><span>Tagline</span><input id="field-tagline" maxlength="140"></label>
+          <label class="field"><span>Location</span><input id="field-location" maxlength="120"></label>
+          <label class="field"><span>Google Maps URL (optional)</span><input id="field-maps" type="url" placeholder="https://maps.google.com/..."></label>
+          <label class="field">
+            <span>Currency</span>
+            <select id="field-currency">
+              <option value="PHP">PHP ₱</option>
+              <option value="USD">USD $</option>
+            </select>
+          </label>
+          <label class="field"><span>Business hours</span><input id="field-hours" placeholder="Mon–Sat, 9:00 AM – 6:00 PM"></label>
+          <div class="field">
+            <span>Available days</span>
+            <div class="pills" id="day-pills"></div>
+          </div>
+          <div class="field">
+            <span>Time slots</span>
+            <div class="slot-editor" id="slot-chips"></div>
+            <input id="field-slots" placeholder="Add slots, e.g. 09:00, 10:30, 2:00 PM">
+            <p class="hint">Press Enter or separate times with commas.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Service menu</h2>
+          <p class="lead" id="service-cap-note">Free plan includes up to 3 services.</p>
+          <div class="service-list" id="service-list"></div>
+          <button type="button" class="btn" id="btn-add-service">Add service</button>
+        </section>
+
+        <section class="section">
+          <h2>Inquiry destination</h2>
+          <p class="lead">Guests send a structured request instead of a messy chat thread.</p>
+          <div class="radio-list" id="destination-list">
+            <label class="radio"><input type="radio" name="destination" value="whatsapp"><span><strong>WhatsApp</strong><span>Opens wa.me with the booking summary.</span></span></label>
+            <label class="radio"><input type="radio" name="destination" value="messenger"><span><strong>Facebook Messenger</strong><span>Copies the summary, then opens m.me.</span></span></label>
+            <label class="radio"><input type="radio" name="destination" value="email"><span><strong>Email</strong><span>Opens a mailto draft with subject and body.</span></span></label>
+            <label class="radio"><input type="radio" name="destination" value="form"><span><strong>Custom form endpoint</strong><span>POSTs to FormSubmit, Web3Forms, or a similar URL.</span></span></label>
+          </div>
+          <label class="field" style="margin-top:12px">
+            <span id="destination-label">WhatsApp number with country code</span>
+            <input id="field-destination" placeholder="639171234567">
+          </label>
+        </section>
+
+        <section class="section">
+          <h2>Deposit and branding</h2>
+          <label class="field"><span>Deposit / payment note</span><textarea id="field-deposit" placeholder="₱500 GCash reservation fee to lock your slot"></textarea></label>
+
+          <div class="pro-lock" id="lock-qr">
+            <span>QR deposit block is a Pro feature.</span>
+            <button type="button" class="btn btn-small" data-open-pro>See Pro</button>
+          </div>
+          <label class="field">
+            <span>GCash / Maya / QRPh / Bank QR</span>
+            <div class="upload-row">
+              <img class="thumb" id="qr-thumb" alt="" hidden>
+              <input id="field-qr" type="file" accept="image/*">
+            </div>
+          </label>
+
+          <div class="pro-lock" id="lock-brand">
+            <span>Logo, themes, and accent color unlock with Pro.</span>
+            <button type="button" class="btn btn-small" data-open-pro>See Pro</button>
+          </div>
+          <label class="field">
+            <span>Custom logo</span>
+            <div class="upload-row">
+              <img class="thumb" id="logo-thumb" alt="" hidden>
+              <input id="field-logo" type="file" accept="image/*">
+            </div>
+          </label>
+          <div class="field">
+            <span>Visual theme</span>
+            <div class="theme-grid" id="theme-grid">
+              <button type="button" class="theme-swatch" data-theme="clean"><i style="background:linear-gradient(135deg,#f7f4f0,#0f766e)"></i>Clean Minimal</button>
+              <button type="button" class="theme-swatch" data-theme="resort"><i style="background:linear-gradient(135deg,#faf4ec,#c45c26)"></i>Warm Resort</button>
+              <button type="button" class="theme-swatch" data-theme="clinical"><i style="background:linear-gradient(135deg,#f4f7fb,#1d4e89)"></i>Clinical Luxe</button>
+              <button type="button" class="theme-swatch" data-theme="studio"><i style="background:linear-gradient(135deg,#101218,#d6ff4b)"></i>Studio Dark</button>
+            </div>
+          </div>
+          <label class="field"><span>Brand accent color</span><input id="field-accent" type="color" value="#0f766e"></label>
+          <label class="radio"><input type="checkbox" id="field-hide-branding"><span><strong>Remove “Powered by SlotPage”</strong><span>Available on Pro.</span></span></label>
+        </section>
+
+        <section class="section">
+          <h2>Share and export</h2>
+          <p class="lead">Free pages share with a compact link. Pro can download a standalone file or embed snippet.</p>
+          <div class="top-actions" style="justify-content:flex-start">
+            <button type="button" class="btn" id="btn-download-html">Download index.html</button>
+            <button type="button" class="btn" id="btn-embed">Copy embed snippet</button>
+            <button type="button" class="btn" id="btn-export-json">Export JSON</button>
+            <label class="btn">Import JSON<input id="field-import" class="sr-only" type="file" accept="application/json"></label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Saved businesses</h2>
+          <p class="lead">Pro can keep multiple profiles in this browser.</p>
+          <div class="row-2">
+            <label class="field"><span>Profile name</span><input id="field-profile-name" placeholder="Makati clinic"></label>
+            <div class="field"><span>&nbsp;</span><button type="button" class="btn" id="btn-save-profile">Save profile</button></div>
+          </div>
+          <div class="profile-list" id="profile-list"></div>
+        </section>
+
+        <p class="support-line">Need help? Email <a href="mailto:rebienaldev@gmail.com">rebienaldev@gmail.com</a></p>
+      </aside>
+
+      <section class="preview-pane">
+        <p class="preview-label">Live customer preview</p>
+        <div class="phone">
+          <div class="phone-screen" id="preview-root"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="live-app" hidden>
+    <div id="live-root"></div>
+  </div>
+
+  <dialog id="pro-modal">
+    <form method="dialog" class="modal">
+      <h2>Unlock SlotPage Pro</h2>
+      <p id="pro-copy">One-time license for unlimited services, branding, QR deposits, standalone export, and saved profiles. $19 / ₱999.</p>
+      <label class="field"><span>Gumroad license key</span><input id="field-license" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"></label>
+      <p class="hint" id="pro-status"></p>
+      <div class="modal-actions">
+        <a class="btn" id="pro-buy" href="#" target="_blank" rel="noopener noreferrer" hidden>Buy Pro</a>
+        <button type="button" class="btn" id="btn-close-pro">Close</button>
+        <button type="button" class="btn btn-primary" id="btn-verify-license">Verify license</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
