@@ -3,8 +3,8 @@
  * Fill in Gumroad product details before selling Pro licenses.
  */
 export const SLOTPAGE_CONFIG = {
-  GUMROAD_PRODUCT_URL: "",
-  GUMROAD_PRODUCT_ID: "",
+  GUMROAD_PRODUCT_URL: "https://rebienal.gumroad.com/l/slotpage",
+  GUMROAD_PRODUCT_ID: "Kw69-2lldldrk-TGdDhn2w==",
   SUPPORT_EMAIL: "rebienaldev@gmail.com",
   PRICE_USD: "$19",
   PRICE_PHP: "₱999",
